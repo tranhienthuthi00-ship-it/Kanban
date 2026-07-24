@@ -181,7 +181,7 @@
             border-radius: 40px;
             padding: 6px 16px;
             width: 100%;
-            max-width: 620px;
+            max-width: 540px;
             gap: 12px;
             flex-wrap: wrap;
         }
@@ -222,17 +222,74 @@
             font-weight: 500;
         }
 
-        .btn-primary {
+        /* Filter & Display Settings Dropdowns */
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            position: relative;
+        }
+
+        .btn-icon-action {
             background-color: var(--primary-dark);
             color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 24px;
-            font-weight: 600;
-            font-size: 14px;
+            border: 2px solid #141414;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            white-space: nowrap;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.3);
+            transition: transform 0.1s;
+        }
+        .btn-icon-action:hover { transform: scale(1.05); }
+
+        .btn-icon-action svg {
+            width: 18px;
+            height: 18px;
+            stroke: #FFFFFF;
+            fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .dropdown-menu-box {
+            display: none;
+            position: absolute;
+            top: 52px;
+            right: 0;
+            background: #FFF;
+            border: 2px solid #141414;
+            border-radius: 16px;
+            box-shadow: 4px 4px 0px #141414;
+            padding: 14px;
+            width: 220px;
+            z-index: 50;
+        }
+
+        .dropdown-menu-box.show {
+            display: block;
+        }
+
+        .dropdown-title {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        .dropdown-item-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 6px 0;
+            user-select: none;
         }
 
         .welcome-title {
@@ -266,8 +323,21 @@
             font-weight: 500;
         }
 
-        .task-form input { flex: 2; min-width: 180px; }
-        .task-form select { flex: 1; min-width: 120px; cursor: pointer; }
+        .task-form input { flex: 2; min-width: 160px; }
+        .task-form select { flex: 1; min-width: 110px; cursor: pointer; }
+
+        .btn-add {
+            background-color: var(--primary-dark);
+            color: white;
+            border: 2px solid #141414;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 2px 2px 0px #141414;
+            white-space: nowrap;
+        }
 
         /* Kanban Board */
         .kanban-board {
@@ -342,19 +412,35 @@
 
         .task-header-row {
             display: flex;
-            align-items: center;
-            gap: 10px;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
             margin-bottom: 8px;
+            padding-right: 20px; /* Tránh đè nút xóa */
         }
 
         .task-title {
             font-weight: 700;
             font-size: 14px;
             color: #111;
-            padding-right: 20px;
             line-height: 1.4;
             word-break: break-word;
+            flex-grow: 1;
         }
+
+        /* Priority Badges */
+        .priority-badge {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            flex-shrink: 0;
+            border: 1.5px solid #141414;
+        }
+        .priority-cao { background: #FF5A5F; color: #FFF; }
+        .priority-trung-binh { background: #FFD166; color: #141414; }
+        .priority-thap { background: #06D6A0; color: #141414; }
 
         .task-desc-preview {
             font-size: 12px;
@@ -409,6 +495,13 @@
             font-weight: 600;
         }
 
+        .task-footer-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
         .tag-badge {
             font-size: 11px;
             padding: 2px 8px;
@@ -416,6 +509,15 @@
             background: #141414;
             color: #FFF;
             font-weight: 700;
+        }
+
+        .date-created-preview {
+            font-size: 11px;
+            font-weight: 700;
+            color: #444;
+            background: rgba(0,0,0,0.06);
+            padding: 2px 6px;
+            border-radius: 6px;
         }
 
         .dragging { opacity: 0.4; }
@@ -465,6 +567,12 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 12px;
+        }
+
+        .ticket-badges-left {
+            display: flex;
+            gap: 8px;
+            align-items: center;
         }
 
         .ticket-badge-top {
@@ -580,7 +688,6 @@
             background-color: #141414;
         }
 
-        /* Yearly Milestone Heading */
         .timeline-year-group {
             display: flex;
             flex-direction: column;
@@ -806,7 +913,7 @@
         .ticket-btn:hover { transform: translate(-1px, -1px); }
         .ticket-btn.secondary { background: #FFF; color: #141414; }
 
-        /* Responsive cho Mobile & Tablet */
+        /* Responsive */
         @media (max-width: 900px) {
             body {
                 flex-direction: column;
@@ -852,7 +959,7 @@
 </head>
 <body>
 
-    <!-- Sidebar Overlay cho Mobile -->
+    <!-- Sidebar Overlay -->
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
     <!-- Sidebar -->
@@ -903,7 +1010,41 @@
                     </div>
                 </div>
             </div>
-            <button class="btn-primary" onclick="document.getElementById('taskInput').focus()">+ Add event</button>
+
+            <!-- Header Action Buttons (Filter & Display Settings) -->
+            <div class="header-actions">
+                <!-- Filter Dropdown Button -->
+                <div style="position: relative;">
+                    <button class="btn-icon-action" onclick="toggleDropdown('filterDropdown')" title="Bộ lọc & Sắp xếp">
+                        <svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                    </button>
+                    <div class="dropdown-menu-box" id="filterDropdown">
+                        <div class="dropdown-title">Mức độ ưu tiên</div>
+                        <label class="dropdown-item-label"><input type="radio" name="priorityFilter" value="all" checked onchange="setPriorityFilter('all')"> Tất cả ưu tiên</label>
+                        <label class="dropdown-item-label"><input type="radio" name="priorityFilter" value="Cao" onchange="setPriorityFilter('Cao')"> 🔴 Cao</label>
+                        <label class="dropdown-item-label"><input type="radio" name="priorityFilter" value="Trung bình" onchange="setPriorityFilter('Trung bình')"> 🟡 Trung bình</label>
+                        <label class="dropdown-item-label"><input type="radio" name="priorityFilter" value="Thấp" onchange="setPriorityFilter('Thấp')"> 🟢 Thấp</label>
+                        
+                        <div class="dropdown-title" style="margin-top: 12px;">Đến hạn</div>
+                        <label class="dropdown-item-label"><input type="radio" name="dueFilter" value="all" checked onchange="setDueFilter('all')"> Tất cả thời gian</label>
+                        <label class="dropdown-item-label"><input type="radio" name="dueFilter" value="today" onchange="setDueFilter('today')"> 📅 Đến hạn hôm nay</label>
+                    </div>
+                </div>
+
+                <!-- Display Settings Dropdown Button -->
+                <div style="position: relative;">
+                    <button class="btn-icon-action" onclick="toggleDropdown('settingsDropdown')" title="Tùy chọn hiển thị trường">
+                        ⚙️
+                    </button>
+                    <div class="dropdown-menu-box" id="settingsDropdown">
+                        <div class="dropdown-title">Hiển thị trên thẻ</div>
+                        <label class="dropdown-item-label"><input type="checkbox" id="showTag" checked onchange="toggleDisplayField()"> Thẻ danh mục (Tag)</label>
+                        <label class="dropdown-item-label"><input type="checkbox" id="showPriority" checked onchange="toggleDisplayField()"> Mức độ ưu tiên</label>
+                        <label class="dropdown-item-label"><input type="checkbox" id="showCreated" checked onchange="toggleDisplayField()"> Ngày tạo / Timeline đầu</label>
+                        <label class="dropdown-item-label"><input type="checkbox" id="showMoney" checked onchange="toggleDisplayField()"> Tổng số tiền</label>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div class="welcome-title" id="welcomeTitle">Stay up to date</div>
@@ -916,12 +1057,17 @@
                 <option value="Cá nhân">🎯 Cá nhân</option>
                 <option value="Học tập">📚 Học tập</option>
             </select>
+            <select id="taskPriority">
+                <option value="Cao">🔴 Ưu tiên Cao</option>
+                <option value="Trung bình" selected>🟡 Trung bình</option>
+                <option value="Thấp">🟢 Ưu tiên Thấp</option>
+            </select>
             <select id="taskStatus">
                 <option value="todo">Cần làm</option>
                 <option value="doing">Đang làm</option>
                 <option value="done">Hoàn thành</option>
             </select>
-            <button class="btn-primary" style="padding: 10px 20px; box-shadow: 2px 2px 0px #141414; border: 2px solid #141414;" onclick="addTask()">Thêm</button>
+            <button class="btn-add" onclick="addTask()">Thêm</button>
         </div>
 
         <!-- Kanban Board 3 Cột -->
@@ -957,7 +1103,10 @@
         <div class="ticket-modal" id="ticketModalBox" onclick="event.stopPropagation()">
             <div class="ticket-top">
                 <div class="ticket-header-flex">
-                    <span class="ticket-badge-top" id="ticketTagBadge">Tag</span>
+                    <div class="ticket-badges-left">
+                        <span class="ticket-badge-top" id="ticketTagBadge">Tag</span>
+                        <span class="priority-badge" id="ticketPriorityBadge">Ưu tiên</span>
+                    </div>
                     <button class="edit-icon-btn" id="ticketEditIcon" onclick="toggleEditMode()" title="Chỉnh sửa task">
                         ✏️
                     </button>
@@ -986,7 +1135,7 @@
                         <textarea id="editDescInput" class="edit-textarea"></textarea>
                     </div>
                     <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                        <div style="flex: 1; min-width: 130px;">
+                        <div style="flex: 1; min-width: 100px;">
                             <label>Tag:</label>
                             <select id="editTagSelect" class="edit-select">
                                 <option value="Công việc">💼 Công việc</option>
@@ -994,7 +1143,15 @@
                                 <option value="Học tập">📚 Học tập</option>
                             </select>
                         </div>
-                        <div style="flex: 1; min-width: 130px;">
+                        <div style="flex: 1; min-width: 100px;">
+                            <label>Ưu tiên:</label>
+                            <select id="editPrioritySelect" class="edit-select">
+                                <option value="Cao">🔴 Cao</option>
+                                <option value="Trung bình">🟡 Trung bình</option>
+                                <option value="Thấp">🟢 Thấp</option>
+                            </select>
+                        </div>
+                        <div style="flex: 1; min-width: 100px;">
                             <label>Trạng thái:</label>
                             <select id="editStatusSelect" class="edit-select">
                                 <option value="todo">Cần làm</option>
@@ -1006,7 +1163,7 @@
 
                     <!-- Quản lý Sub-tasks / Timeline kèm số tiền -->
                     <div style="margin-top: 6px;">
-                        <label>Timeline & Số tiền:</label>
+                        <label>Timeline & Số tiền (Ngày đầu tiên tự động làm Ngày tạo):</label>
                         <div id="editSubtasksContainer"></div>
                         <button type="button" class="add-sub-trigger" onclick="addSubtaskRow()">+ Thêm mốc timeline</button>
                     </div>
@@ -1030,7 +1187,7 @@
     </div>
 
     <script>
-        // Hiển thị lời chào theo thời gian thực (Morning, Afternoon, Evening) cho Ms Tran Hien
+        // Lời chào theo thời gian thực cho Ms Tran Hien
         const hour = new Date().getHours();
         let timeGreeting = "Good morning";
         if (hour >= 12 && hour < 18) {
@@ -1055,16 +1212,44 @@
             }
         }
 
+        // Đóng mở các dropdown bộ lọc / cài đặt
+        function toggleDropdown(dropdownId) {
+            const box = document.getElementById(dropdownId);
+            const isOpen = box.classList.contains('show');
+            document.querySelectorAll('.dropdown-menu-box').forEach(el => el.classList.remove('show'));
+            if (!isOpen) {
+                box.classList.add('show');
+            }
+        }
+
+        // Đóng dropdown khi click bên ngoài
+        window.addEventListener('click', function(e) {
+            if (!e.target.closest('.header-actions')) {
+                document.querySelectorAll('.dropdown-menu-box').forEach(el => el.classList.remove('show'));
+            }
+        });
+
         let currentTagFilter = 'all';
+        let currentPriorityFilter = 'all';
+        let currentDueFilter = 'all';
         let activeTaskId = null;
         let isEditing = false;
         let currentEditingSubtasks = [];
 
-        let tasks = JSON.parse(localStorage.getItem('cream_kanban_tasks_v20')) || [
+        // Cấu hình hiển thị trường trên thẻ
+        let displaySettings = {
+            showTag: true,
+            showPriority: true,
+            showCreated: true,
+            showMoney: true
+        };
+
+        let tasks = JSON.parse(localStorage.getItem('cream_kanban_tasks_v22')) || [
             { 
                 id: '1', 
                 title: 'Bán vé tour du thuyền vịnh Hạ Long', 
                 tag: 'Công việc', 
+                priority: 'Cao',
                 status: 'doing', 
                 desc: 'Ca trực bán vé du thuyền trong ngày.', 
                 subtasks: [
@@ -1077,6 +1262,7 @@
                 id: '2', 
                 title: 'Thiết kế giao diện ứng dụng cá nhân', 
                 tag: 'Cá nhân', 
+                priority: 'Trung bình',
                 status: 'done', 
                 desc: 'Hoàn thành layout Kanban mượt mà chuẩn phong cách retro.', 
                 subtasks: [
@@ -1095,8 +1281,26 @@
             return subtasks.reduce((sum, sub) => sum + (Number(sub.money) || 0), 0);
         }
 
-        // Chuyển đổi YYYY-MM-DD thành hiển thị DD/MM (hoặc giữ nguyên nếu lỗi)
-        function formatDateDDMM(dateStr) {
+        // Lấy ngày đầu tiên của timeline làm ngày tạo
+        function getCreatedDate(task) {
+            if (task.subtasks && task.subtasks.length > 0) {
+                let sorted = [...task.subtasks].sort((a, b) => new Date(a.date) - new Date(b.date));
+                return sorted[0].date || '';
+            }
+            return '';
+        }
+
+        // Format định dạng dd/mm/yyyy
+        function formatFullDate(dateStr) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('-');
+            if (parts.length === 3) {
+                return `${parts[2]}/${parts[1]}/${parts[0]}`;
+            }
+            return dateStr;
+        }
+
+        function formatDisplayDate(dateStr) {
             if (!dateStr) return '';
             const parts = dateStr.split('-');
             if (parts.length === 3) {
@@ -1105,7 +1309,6 @@
             return dateStr;
         }
 
-        // Lấy năm YYYY từ chuỗi ngày tháng
         function extractYear(dateStr) {
             if (!dateStr) return '2026';
             const parts = dateStr.split('-');
@@ -1125,8 +1328,26 @@
             renderTasks();
         }
 
+        function setPriorityFilter(priority) {
+            currentPriorityFilter = priority;
+            renderTasks();
+        }
+
+        function setDueFilter(due) {
+            currentDueFilter = due;
+            renderTasks();
+        }
+
+        function toggleDisplayField() {
+            displaySettings.showTag = document.getElementById('showTag').checked;
+            displaySettings.showPriority = document.getElementById('showPriority').checked;
+            displaySettings.showCreated = document.getElementById('showCreated').checked;
+            displaySettings.showMoney = document.getElementById('showMoney').checked;
+            renderTasks();
+        }
+
         function saveAndRender() {
-            localStorage.setItem('cream_kanban_tasks_v20', JSON.stringify(tasks));
+            localStorage.setItem('cream_kanban_tasks_v22', JSON.stringify(tasks));
             renderTasks();
         }
 
@@ -1137,11 +1358,19 @@
 
             columns.forEach(col => document.getElementById(col).innerHTML = '');
 
+            const todayStr = new Date().toISOString().split('T')[0];
+
             tasks.forEach(task => {
                 counts[task.status]++;
                 
                 if (searchQuery && !task.title.toLowerCase().includes(searchQuery)) return;
                 if (currentTagFilter !== 'all' && task.tag !== currentTagFilter) return;
+                if (currentPriorityFilter !== 'all' && task.priority !== currentPriorityFilter) return;
+                
+                if (currentDueFilter === 'today') {
+                    const hasToday = task.subtasks && task.subtasks.some(sub => sub.date === todayStr);
+                    if (!hasToday) return;
+                }
 
                 const card = document.createElement('div');
                 const isDone = task.status === 'done';
@@ -1154,26 +1383,48 @@
                 card.draggable = true;
                 card.id = task.id;
 
-                let metaHTML = '';
-                const totalMoney = calculateTotalMoney(task.subtasks);
-                
-                if (totalMoney > 0) {
-                    metaHTML += `<div class="money-sum-preview">${formatMoney(totalMoney)}</div>`;
+                let priorityClass = 'priority-trung-binh';
+                if (task.priority === 'Cao') priorityClass = 'priority-cao';
+                if (task.priority === 'Thấp') priorityClass = 'priority-thap';
+
+                let metaRowHTML = '';
+                if (displaySettings.showMoney) {
+                    const totalMoney = calculateTotalMoney(task.subtasks);
+                    if (totalMoney > 0) {
+                        metaRowHTML = `<div class="task-card-meta-row"><div class="money-sum-preview">${formatMoney(totalMoney)}</div></div>`;
+                    }
                 }
 
-                let metaRowHTML = metaHTML ? `<div class="task-card-meta-row">${metaHTML}</div>` : '';
                 let descHTML = task.desc ? `<div class="task-desc-preview">${task.desc}</div>` : '';
+                let priorityBadgeHTML = (displaySettings.showPriority && task.priority) ? `<span class="priority-badge ${priorityClass}">${task.priority}</span>` : '';
+
+                // Footer trái: Tag + Ngày tạo cùng một hàng
+                let footerLeftHTML = '';
+                if (displaySettings.showTag) {
+                    footerLeftHTML += `<span class="tag-badge">${task.tag}</span>`;
+                }
+                if (displaySettings.showCreated) {
+                    const createdDate = getCreatedDate(task);
+                    if (createdDate) {
+                        footerLeftHTML += `<span class="date-created-preview">🗓️ ${formatFullDate(createdDate)}</span>`;
+                    }
+                }
+
+                let footerHTML = footerLeftHTML ? `
+                    <div class="task-footer">
+                        <div class="task-footer-left">${footerLeftHTML}</div>
+                    </div>
+                ` : '';
 
                 card.innerHTML = `
                     <div class="task-header-row">
                         <div class="task-title">${task.title}</div>
+                        ${priorityBadgeHTML}
                     </div>
                     ${descHTML}
                     ${metaRowHTML}
                     <button class="delete-btn" onclick="deleteTask(event, '${task.id}')">✕</button>
-                    <div class="task-footer">
-                        <span class="tag-badge">${task.tag}</span>
-                    </div>
+                    ${footerHTML}
                 `;
 
                 card.addEventListener('click', (e) => {
@@ -1199,6 +1450,7 @@
         function addTask() {
             const input = document.getElementById('taskInput');
             const tag = document.getElementById('taskTag').value;
+            const priority = document.getElementById('taskPriority').value;
             const status = document.getElementById('taskStatus').value;
             const title = input.value.trim();
 
@@ -1214,6 +1466,7 @@
                 id: Date.now().toString(), 
                 title, 
                 tag, 
+                priority,
                 status, 
                 desc: 'Chưa có mô tả chi tiết.', 
                 subtasks: [{ date: todayStr, text: 'Khởi tạo công việc', money: 0 }] 
@@ -1256,6 +1509,14 @@
             }
 
             document.getElementById('ticketTagBadge').innerText = task.tag;
+            
+            let priorityClass = 'priority-trung-binh';
+            if (task.priority === 'Cao') priorityClass = 'priority-cao';
+            if (task.priority === 'Thấp') priorityClass = 'priority-thap';
+            const priorityBadgeElem = document.getElementById('ticketPriorityBadge');
+            priorityBadgeElem.innerText = task.priority || 'Trung bình';
+            priorityBadgeElem.className = `priority-badge ${priorityClass}`;
+
             document.getElementById('ticketTitle').innerText = task.title;
             document.getElementById('ticketDesc').innerText = task.desc || 'Không có mô tả.';
             
@@ -1265,6 +1526,7 @@
             document.getElementById('editTitleInput').value = task.title;
             document.getElementById('editDescInput').value = task.desc || '';
             document.getElementById('editTagSelect').value = task.tag;
+            document.getElementById('editPrioritySelect').value = task.priority || 'Trung bình';
             document.getElementById('editStatusSelect').value = task.status;
 
             document.getElementById('ticketViewMode').style.display = isEditing ? 'none' : 'block';
@@ -1282,9 +1544,10 @@
             if (!isEditing && task.subtasks && task.subtasks.length > 0) {
                 timelineContainer.style.display = 'block';
 
-                // Nhóm các subtask theo năm YYYY
                 const groupedByYear = {};
-                task.subtasks.forEach(sub => {
+                let sortedSubtasks = [...task.subtasks].sort((a, b) => new Date(a.date) - new Date(b.date));
+
+                sortedSubtasks.forEach(sub => {
                     const year = extractYear(sub.date);
                     if (!groupedByYear[year]) {
                         groupedByYear[year] = [];
@@ -1292,26 +1555,23 @@
                     groupedByYear[year].push(sub);
                 });
 
-                // Sắp xếp các năm tăng dần
                 const sortedYears = Object.keys(groupedByYear).sort();
 
                 sortedYears.forEach(year => {
                     const yearGroupDiv = document.createElement('div');
                     yearGroupDiv.className = 'timeline-year-group';
 
-                    // Mốc năm to
                     const yearBadge = document.createElement('div');
                     yearBadge.className = 'timeline-year-badge';
                     yearBadge.innerText = year;
                     yearGroupDiv.appendChild(yearBadge);
 
-                    // Các node trong năm đó
                     groupedByYear[year].forEach(sub => {
                         const node = document.createElement('div');
                         node.className = 'timeline-node-view';
                         
                         let moneyBadge = Number(sub.money) > 0 ? `<div class="timeline-node-money">${formatMoney(sub.money)}</div>` : '';
-                        let displayDate = formatDateDDMM(sub.date);
+                        let displayDate = formatDisplayDate(sub.date);
 
                         node.innerHTML = `
                             <div class="timeline-node-left">
@@ -1390,6 +1650,7 @@
             task.title = newTitle;
             task.desc = document.getElementById('editDescInput').value.trim();
             task.tag = document.getElementById('editTagSelect').value;
+            task.priority = document.getElementById('editPrioritySelect').value;
             task.status = document.getElementById('editStatusSelect').value;
             
             task.subtasks = currentEditingSubtasks.filter(sub => sub.text.trim() !== '');
